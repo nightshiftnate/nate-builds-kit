@@ -24,6 +24,7 @@ Folders land here as each motion reel posts.
 | ENGRAVE | [engrave/](engrave/) | The install line and exact prompt from the "My mug, drawn like a dollar bill" reel. A free open-source skill turns one photo into a bank-note style engraving whose sun still moves. Includes what happened when I ran it. | `npx skills add bumicodes/draw-beautiful -g -a claude-code`, then paste the prompt from [engrave/](engrave/) |
 | STUDIO | [studio/](studio/) | The first prompt from the "Claude is now a video studio" reel. One command installs the HyperFrames skills into Claude Code, then one sentence gets you a rendered motion graphic. Includes what happened when I ran it. | `npx hyperframes skills`, then paste the prompt from [studio/](studio/) in an empty folder (needs Node.js) |
 | RENDER | [render/](render/) | How I set up HyperFrames with Claude Code to make the film, plus re-rendering only the seconds you changed with `--start` and `--end` and splicing them back in. Real timings included. | `npx hyperframes skills`, then follow [render/](render/) (needs Node.js, and ffmpeg for the splice) |
+| GRADE | [grade/](grade/) | Both prompts from the "Claude Code color grades your clips" reel. One line gives every clip from a shoot the same color grade through a HyperFrames grade group, a second fixes the shot that still looks off, and the look is saved as a `grade.cube` file. Includes what happened when I ran it. | `npx hyperframes skills`, then paste the prompts from [grade/](grade/) in a HyperFrames project that plays your clips (needs Node.js, and ffmpeg to use the `.cube` file) |
 | STATS | [stats/](stats/) | The prompt from the "82% skipped in 3 seconds" reel. Claude reads your reel numbers through Metricool and ranks which openings lost people fastest in the first three seconds, so you know which one to rewatch. | Add Metricool under Customize, then Connectors in Claude, then paste the prompt from [stats/](stats/) (needs a Metricool account with your Instagram connected) |
 | DESK | [desk/](desk/) | The 7 prompts and the rules file from the "Blender never opened" reel. Each prompt becomes a Python script that Blender runs headless, adding one object to a night desk and rendering the clip. | Install Blender, save the rules from [desk/](desk/) as `CLAUDE.md` in an empty folder, then send the 7 prompts one at a time |
 | PROMPTS | [prompts/](prompts/) | All 7 prompts from the "7 prompts that edit video for me" carousel on one page, each linked to its setup folder. | None for the page; each prompt links to the setup it needs |
@@ -48,11 +49,11 @@ The voiceover on the reels is me reading the script, run through ElevenLabs Voic
 
 ## Requirements
 
-- Claude Code for `overnight`, `send-guard`, `edit-check`, `cut`, `blender`, `desk`, `sound`, `studio` and `render`.
+- Claude Code for `overnight`, `send-guard`, `edit-check`, `cut`, `blender`, `desk`, `sound`, `studio`, `render` and `grade`.
 - Blender for `blender` and `desk` (free, blender.org).
-- Node.js for `studio` and `render` (on a Mac: `brew install node`).
+- Node.js for `studio`, `render` and `grade` (on a Mac: `brew install node`).
 - Python 3.9 or newer for `decision-journal`, `send-guard`, `skill-usage`, `clip-variants`, and `edit-check`.
-- ffmpeg for `clip-variants`, `edit-check` and the splice step in `render` (on a Mac: `brew install ffmpeg`).
+- ffmpeg for `clip-variants`, `edit-check`, the splice step in `render` and the `.cube` step in `grade` (on a Mac: `brew install ffmpeg`).
 - For `cut`: an ffmpeg build that can burn in captions, plus whisper.cpp (on a Mac: `brew install ffmpeg-full whisper-cpp`).
 - Tested on macOS. Linux should work. Windows isn't tested.
 
